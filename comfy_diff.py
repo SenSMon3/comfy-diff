@@ -21,3 +21,17 @@ def load(path):
     if not isinstance(obj, dict):
         raise ValueError("expected a JSON object")
     return obj
+
+
+def node_id(raw):
+    if type(raw) not in (int, str) or not str(raw).strip():
+        raise ValueError("invalid node id")
+    return str(raw)
+
+
+def port(raw):
+    if type(raw) is int and raw >= 0:
+        return raw
+    if isinstance(raw, str) and raw.isascii() and raw.isdecimal():
+        return int(raw)
+    raise ValueError("expected a nonnegative port index")
