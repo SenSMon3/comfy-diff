@@ -52,3 +52,21 @@ def insert(nodes, key, kind):
         raise ValueError(f"node {name} has no type")
     nodes[name] = Node(kind)
     return nodes[name]
+
+
+def api_nodes(prompt):
+    nodes = {}
+    for key, data in prompt.items():
+        if not isinstance(data, dict) or not isinstance(data.get("inputs"), dict):
+            raise ValueError(f"invalid API node {key}")
+        node = insert(nodes, key, data.get("class_type"))
+        for name, value in data["inputs"].items():
+            reference = (
+                isinstance(value, list) and len(value) == 2
+                and isinstance(value[0], str) and type(value[1]) is int
+            )
+            if reference:
+                node.wires[name] = (node_id(value[0]), port(value[1]))
+            else:
+                node.params[name] = value
+    return nodes
