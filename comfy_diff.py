@@ -35,3 +35,20 @@ def port(raw):
     if isinstance(raw, str) and raw.isascii() and raw.isdecimal():
         return int(raw)
     raise ValueError("expected a nonnegative port index")
+
+
+@dataclass
+class Node:
+    kind: str
+    params: dict = field(default_factory=dict)
+    wires: dict = field(default_factory=dict)
+
+
+def insert(nodes, key, kind):
+    name = node_id(key)
+    if name in nodes:
+        raise ValueError(f"duplicate node {name}")
+    if not isinstance(kind, str) or not kind:
+        raise ValueError(f"node {name} has no type")
+    nodes[name] = Node(kind)
+    return nodes[name]
