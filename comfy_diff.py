@@ -70,3 +70,20 @@ def api_nodes(prompt):
             else:
                 node.params[name] = value
     return nodes
+
+
+def editor_nodes(records):
+    nodes = {}
+    for entry in records:
+        if not isinstance(entry, dict):
+            raise ValueError("invalid editor node")
+        node = insert(nodes, entry.get("id"), entry.get("type"))
+        values = entry.get("widgets_values", [])
+        if isinstance(values, list):
+            node.params = {f"widget[{i}]": v for i, v in enumerate(values)}
+        elif isinstance(values, dict):
+            node.params = {"widget." + k: v for k, v in values.items()}
+        else:
+            raise ValueError("unexpected widget values")
+        node.params["mode"] = entry.get("mode", 0)
+    return nodes
