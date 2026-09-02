@@ -87,3 +87,14 @@ def editor_nodes(records):
             raise ValueError("unexpected widget values")
         node.params["mode"] = entry.get("mode", 0)
     return nodes
+
+
+def wire(record):
+    if isinstance(record, list) and len(record) >= 5:
+        _, src, out, dst, slot = record[:5]
+    elif isinstance(record, dict):
+        src, out = record.get("origin_id"), record.get("origin_slot")
+        dst, slot = record.get("target_id"), record.get("target_slot")
+    else:
+        raise ValueError("invalid link")
+    return node_id(src), port(out), node_id(dst), port(slot)
