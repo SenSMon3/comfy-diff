@@ -98,3 +98,14 @@ def wire(record):
     else:
         raise ValueError("invalid link")
     return node_id(src), port(out), node_id(dst), port(slot)
+
+
+def attach(nodes, records):
+    for link in records:
+        src, output, dst, slot = wire(link)
+        if dst not in nodes:
+            raise ValueError(f"link target {dst} is missing")
+        pin = f"input[{slot}]"
+        if pin in nodes[dst].wires:
+            raise ValueError(f"two sources connected to {dst}.{pin}")
+        nodes[dst].wires[pin] = (src, output)
