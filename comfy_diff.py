@@ -109,3 +109,17 @@ def attach(nodes, records):
         if pin in nodes[dst].wires:
             raise ValueError(f"two sources connected to {dst}.{pin}")
         nodes[dst].wires[pin] = (src, output)
+
+
+def parse(obj):
+    if isinstance(obj.get("nodes"), list):
+        nodes = editor_nodes(obj["nodes"])
+        links = obj.get("links", [])
+        if not isinstance(links, list):
+            raise ValueError("expected a list of links")
+        attach(nodes, links)
+        return "editor", nodes
+    wrapped = obj.get("prompt")
+    if isinstance(wrapped, dict) and not isinstance(wrapped.get("class_type"), str):
+        obj = wrapped
+    return "api", api_nodes(obj)
