@@ -123,3 +123,17 @@ def parse(obj):
     if isinstance(wrapped, dict) and not isinstance(wrapped.get("class_type"), str):
         obj = wrapped
     return "api", api_nodes(obj)
+
+
+def ordered(keys):
+    def key(x):
+        return (0, int(x), x) if x.isascii() and x.isdecimal() else (1, 0, x)
+    return sorted(keys, key=key)
+
+
+def node_changes(old, new):
+    for ident in ordered(old.keys() | new.keys()):
+        a = old[ident].kind if ident in old else None
+        b = new[ident].kind if ident in new else None
+        if a != b:
+            yield {"node": ident, "kind": "type", "field": "class", "old": a, "new": b}
