@@ -137,3 +137,19 @@ def node_changes(old, new):
         b = new[ident].kind if ident in new else None
         if a != b:
             yield {"node": ident, "kind": "type", "field": "class", "old": a, "new": b}
+
+
+def fields(ident, kind, old, new, ignore=()):
+    for key in sorted(old.keys() | new.keys()):
+        if key in ignore:
+            continue
+        if key in old and key in new:
+            left, right = (json.dumps(d[key], sort_keys=True, allow_nan=False) for d in (old, new))
+            if left == right:
+                continue
+        row = {"node": ident, "kind": kind, "field": key}
+        if key in old:
+            row["old"] = old[key]
+        if key in new:
+            row["new"] = new[key]
+        yield row
