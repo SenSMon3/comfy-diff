@@ -153,3 +153,18 @@ def fields(ident, kind, old, new, ignore=()):
         if key in new:
             row["new"] = new[key]
         yield row
+
+
+def compare(left, right, ignore=()):
+    old_format, old = parse(left)
+    new_format, new = parse(right)
+    if new_format != old_format:
+        raise ValueError("export both sides in the same format")
+    result = list(node_changes(old, new))
+    for key in ordered(old.keys() & new.keys()):
+        a, b = old[key], new[key]
+        if a.kind != b.kind:
+            continue
+        result.extend(fields(key, "value", a.params, b.params, ignore))
+        result.extend(fields(key, "wire", a.wires, b.wires))
+    return result
