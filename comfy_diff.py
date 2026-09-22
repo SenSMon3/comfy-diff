@@ -168,3 +168,15 @@ def compare(left, right, ignore=()):
         result.extend(fields(key, "value", a.params, b.params, ignore))
         result.extend(fields(key, "wire", a.wires, b.wires))
     return result
+
+
+def problems(nodes, registered=None):
+    messages = []
+    for key in ordered(nodes):
+        node = nodes[key]
+        if registered is not None and node.kind not in registered:
+            messages.append(f"{key}: unregistered {node.kind}")
+        for pin, (src, _) in sorted(node.wires.items()):
+            if src not in nodes:
+                messages.append(f"{key}.{pin}: missing source {src}")
+    return messages
