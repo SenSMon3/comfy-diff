@@ -180,3 +180,11 @@ def problems(nodes, registered=None):
             if src not in nodes:
                 messages.append(f"{key}.{pin}: missing source {src}")
     return messages
+
+
+def without_values(changes):
+    return [
+        {k: v for k, v in row.items() if k not in ("old", "new")}
+        if row["kind"] == "value" else row.copy()
+        for row in changes
+    ]
