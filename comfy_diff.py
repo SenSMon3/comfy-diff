@@ -188,3 +188,15 @@ def without_values(changes):
         if row["kind"] == "value" else row.copy()
         for row in changes
     ]
+
+
+def describe(row):
+    def show(side):
+        if side not in row:
+            return "∅"
+        return json.dumps(row[side], ensure_ascii=False, sort_keys=True, allow_nan=False)
+
+    prefix = f"{row['node']}.{row['field']} [{row['kind']}]"
+    if not ({"old", "new"} & row.keys()):
+        return prefix + " changed"
+    return f"{prefix} {show('old')} → {show('new')}"
