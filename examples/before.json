@@ -1,0 +1,29 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sample.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "LocalAdapter",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "weight": 0.35
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "steps": 20,
+      "seed": 17
+    }
+  }
+}
