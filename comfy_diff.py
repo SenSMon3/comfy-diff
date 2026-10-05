@@ -200,3 +200,38 @@ def describe(row):
     if not ({"old", "new"} & row.keys()):
         return prefix + " changed"
     return f"{prefix} {show('old')} → {show('new')}"
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("before", type=Path)
+    cli.add_argument("after", type=Path)
+    cli.add_argument("--registered", type=Path, help="saved object_info JSON")
+    cli.add_argument("--ignore", action="append", default=[], metavar="PARAMETER")
+    cli.add_argument("--hide-values", action="store_true")
+    cli.add_argument("--json", action="store_true")
+    opts = cli.parse_args(argv)
+    try:
+        before, after = load(opts.before), load(opts.after)
+        changes = compare(before, after, opts.ignore)
+        if opts.hide_values:
+            changes = without_values(changes)
+        available = load(opts.registered) if opts.registered else None
+        warnings = problems(parse(after)[1], available)
+        if opts.json:
+            print(json.dumps({"changes": changes, "warnings": warnings},
+                             ensure_ascii=False, indent=2, allow_nan=False))
+        else:
+            for row in changes:
+                print(describe(row))
+            for warning in warnings:
+                print("! " + warning)
+            if not (changes or warnings):
+                print("No changes")
+        return int(bool(changes or warnings))
+    except (OSError, ValueError, RecursionError) as exc:
+        cli.error(str(exc))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
