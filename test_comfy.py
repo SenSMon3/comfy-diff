@@ -25,3 +25,10 @@ def test_layout():
     b["nodes"][0].update(pos=[42, 19], size=[92, 110], color="#05b")
     b["links"][0][0] = 900
     assert c.compare(a, b) == []
+
+
+def test_links():
+    b = editor()
+    b["links"] = [{"origin_id": "7", "origin_slot": "0",
+                   "target_id": 2, "target_slot": 0}]
+    assert c.compare(editor(), b) == []
