@@ -32,3 +32,10 @@ def test_links():
     b["links"] = [{"origin_id": "7", "origin_slot": "0",
                    "target_id": 2, "target_slot": 0}]
     assert c.compare(editor(), b) == []
+
+
+def test_mode():
+    b = editor()
+    b["nodes"][1]["mode"] = 4
+    assert c.compare(editor(), b) == [
+        {"node": "2", "kind": "value", "field": "mode", "old": 0, "new": 4}]
