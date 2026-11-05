@@ -39,3 +39,10 @@ def test_mode():
     b["nodes"][1]["mode"] = 4
     assert c.compare(editor(), b) == [
         {"node": "2", "kind": "value", "field": "mode", "old": 0, "new": 4}]
+
+
+@pytest.mark.parametrize("values,key", [([0, 1], "widget[1]"), ({"steps": 7}, "widget.steps")])
+def test_widgets(values, key):
+    b = editor()
+    b["nodes"][0]["widgets_values"] = values
+    assert key in [row["field"] for row in c.compare(editor(), b)]
