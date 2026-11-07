@@ -46,3 +46,10 @@ def test_widgets(values, key):
     b = editor()
     b["nodes"][0]["widgets_values"] = values
     assert key in [row["field"] for row in c.compare(editor(), b)]
+
+
+def test_missing():
+    diff = c.compare(api(a=0, b=None), api(a=False, c=None))
+    assert len(diff) == 3
+    assert "new" not in diff[1] and "old" not in diff[2]
+    assert "null → ∅" in c.describe(diff[1])
