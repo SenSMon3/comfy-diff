@@ -53,3 +53,9 @@ def test_missing():
     assert len(diff) == 3
     assert "new" not in diff[1] and "old" not in diff[2]
     assert "null → ∅" in c.describe(diff[1])
+
+
+def test_ignore():
+    assert c.compare(api(seed=12), api(seed=13), ["seed"]) == []
+    diff = c.compare(api(seed=["3", 0]), api(seed=["3", 1]), ["seed"])
+    assert [row["kind"] for row in diff] == ["wire"]
