@@ -59,3 +59,9 @@ def test_ignore():
     assert c.compare(api(seed=12), api(seed=13), ["seed"]) == []
     diff = c.compare(api(seed=["3", 0]), api(seed=["3", 1]), ["seed"])
     assert [row["kind"] for row in diff] == ["wire"]
+
+
+def test_unlike_exports():
+    with pytest.raises(ValueError, match="same format"):
+        c.compare(editor(), api(steps=15))
+    assert not c.compare(api(steps=1), {"prompt": api(steps=1), "client_id": "x"})
