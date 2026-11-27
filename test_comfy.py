@@ -65,3 +65,13 @@ def test_unlike_exports():
     with pytest.raises(ValueError, match="same format"):
         c.compare(editor(), api(steps=15))
     assert not c.compare(api(steps=1), {"prompt": api(steps=1), "client_id": "x"})
+
+
+def test_broken_target():
+    b = editor()
+    b["links"] *= 2
+    with pytest.raises(ValueError, match="two sources"):
+        c.parse(b)
+    b["nodes"].pop()
+    with pytest.raises(ValueError, match="target"):
+        c.parse(b)
