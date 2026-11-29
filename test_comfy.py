@@ -81,3 +81,10 @@ def test_missing_source():
     nodes = c.parse(api(model=["8", 0]))[1]
     assert c.problems(nodes, {}) == [
         "2: unregistered KSampler", "2.model: missing source 8"]
+
+
+def test_replaced_type():
+    b = api(unknown=True)
+    b["2"]["class_type"] = "Other"
+    diff = c.compare(api(seed=2), b)
+    assert len(diff) == 1 and diff[0]["kind"] == "type"
