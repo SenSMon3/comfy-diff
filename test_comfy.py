@@ -75,3 +75,9 @@ def test_broken_target():
     b["nodes"].pop()
     with pytest.raises(ValueError, match="target"):
         c.parse(b)
+
+
+def test_missing_source():
+    nodes = c.parse(api(model=["8", 0]))[1]
+    assert c.problems(nodes, {}) == [
+        "2: unregistered KSampler", "2.model: missing source 8"]
