@@ -88,3 +88,14 @@ def test_replaced_type():
     b["2"]["class_type"] = "Other"
     diff = c.compare(api(seed=2), b)
     assert len(diff) == 1 and diff[0]["kind"] == "type"
+
+
+def test_collisions(tmp_path):
+    b = editor()
+    b["nodes"].append({"id": "7", "type": "C"})
+    with pytest.raises(ValueError, match="duplicate node"):
+        c.parse(b)
+    path = tmp_path / "dupe.json"
+    path.write_text('{"n":1,"n":2}')
+    with pytest.raises(ValueError, match="duplicate JSON"):
+        c.load(path)
