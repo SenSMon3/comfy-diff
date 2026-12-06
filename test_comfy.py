@@ -99,3 +99,11 @@ def test_collisions(tmp_path):
     path.write_text('{"n":1,"n":2}')
     with pytest.raises(ValueError, match="duplicate JSON"):
         c.load(path)
+
+
+def test_without_values():
+    changes = c.compare(api(text="tea"), api(text="milk"))
+    report = c.without_values(changes)
+    assert c.describe(report[0]) == "2.text [value] changed"
+    assert "milk" not in json.dumps(report)
+    assert changes[0]["old"] == "tea"
