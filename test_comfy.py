@@ -107,3 +107,11 @@ def test_without_values():
     assert c.describe(report[0]) == "2.text [value] changed"
     assert "milk" not in json.dumps(report)
     assert changes[0]["old"] == "tea"
+
+
+def test_order():
+    assert c.ordered(["10", "1", "a", "02", "2"]) == ["1", "02", "2", "10", "a"]
+    with pytest.raises(ValueError):
+        c.node_id(True)
+    with pytest.raises(ValueError):
+        c.port(-1)
