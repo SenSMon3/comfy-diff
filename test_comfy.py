@@ -115,3 +115,12 @@ def test_order():
         c.node_id(True)
     with pytest.raises(ValueError):
         c.port(-1)
+
+
+def test_cli(capsys):
+    args = [str(ROOT / "before.json"), str(ROOT / "after.json")]
+    assert c.main([*args, "--json"]) == 1
+    data = json.loads(capsys.readouterr().out)
+    assert [r["field"] for r in data["changes"]] == ["seed", "steps", "model"]
+    assert not data["warnings"]
+    assert c.main([args[0], args[0]]) == 0
