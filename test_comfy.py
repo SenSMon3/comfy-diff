@@ -124,3 +124,12 @@ def test_cli(capsys):
     assert [r["field"] for r in data["changes"]] == ["seed", "steps", "model"]
     assert not data["warnings"]
     assert c.main([args[0], args[0]]) == 0
+
+
+def test_reverse():
+    a, b = c.load(ROOT / "before.json"), c.load(ROOT / "after.json")
+    direct = c.compare(a, b)
+    reverse = c.compare(b, a)
+    assert len(direct) == len(reverse) > 0
+    for x, y in zip(direct, reverse, strict=True):
+        assert x["old"] == y["new"] and x["new"] == y["old"]
