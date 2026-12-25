@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PNG Recipe · 出图参数对比</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true">
+      <rect x="1" y="1" width="38" height="38" rx="11" fill="#172f2c"/>
+      <path d="M8 26 18 16 24 22 29 17 33 21V30H8Z" fill="#c3f576"/>
+      <circle cx="25" cy="11" r="3.6" fill="#fff"/>
+    </svg> PNG Recipe</div>
+    <div class="privacy"><span></span> 本机读取，图片不上传</div>
+  </header>
+  <div class="intro">
+    <div><h1>出图参数对比</h1>
+    <p>选两张 ComfyUI 或 WebUI 导出的 PNG，看看这次改了什么。</p></div>
+    <div class="actions">
+      <button id="sample" type="button">载入示例</button>
+      <button id="clear" type="button">清空</button>
+    </div>
+  </div>
+  <section class="pair" aria-label="两张待对照的图片">
+    <div class="slot" id="slot-a" data-side="a">
+      <input type="file" id="input-a" accept=".png,image/png" hidden>
+      <button class="picker" type="button" data-pick="a" aria-label="选择左侧 PNG">
+        <span class="art" aria-hidden="true"></span>
+        <span class="letter">A</span><span class="pick-label">选择 PNG</span>
+        <span class="drop">拖入 PNG 或点这里选择</span>
+      </button>
+      <div class="strip"><strong></strong><span></span></div>
+      <p class="note"></p>
+    </div>
+    <button class="swap" id="swap" aria-label="交换左右两张图片" title="交换图片">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8h16m-5-5 5 5-5 5M20 16H4m5 5-5-5"/>
+      </svg>
+    </button>
+    <div class="slot" id="slot-b" data-side="b">
+      <input type="file" id="input-b" accept=".png,image/png" hidden>
+      <button class="picker" type="button" data-pick="b" aria-label="选择右侧 PNG">
+        <span class="art" aria-hidden="true"></span>
+        <span class="letter">B</span><span class="pick-label">选择 PNG</span>
+        <span class="drop">拖入 PNG 或点这里选择</span>
+      </button>
+      <div class="strip"><strong></strong><span></span></div>
+      <p class="note"></p>
+    </div>
+  </section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section class="sheet" aria-label="对照结果">
+    <div class="toolbar">
+      <div class="tabs" role="group" aria-label="参数范围">
+        <button type="button" id="changed" aria-pressed="true">只看不同 <b>0</b></button>
+        <button type="button" id="all" aria-pressed="false">全部 <b>0</b></button>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="reveal">显示提示词</label>
+        <button type="button" id="download" title="报告不含文件名和提示词">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 JSON</button>
+      </div>
+    </div>
+    <div id="columns" class="grid headings"><span>参数</span><span>A</span><span>B</span></div>
+    <div id="rows"></div>
+    <p id="empty" hidden></p>
+  </section>
+  <footer>最多 48 MiB 一张。导出的差异不含文件名和提示词，仍会保留模型与 LoRA 名称。发给别人前请检查。</footer>
+</main>
+<script src="recipe.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
